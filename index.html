@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | Md. Azizur Rahman</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <!-- Active Nav Highlight -->
+    <style>
+        .nav-links li a[href="index.html"] {
+            color: var(--accent);
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body class="page-home">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar glass">
+    <div class="container nav-container">
+        <a href="index.html" class="logo"><img src="assets/images/logo.png" width="28%" alt="Logo"/></a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <!-- Mobile toggle (JS later) -->
+        <div class="menu-toggle" id="menuToggle">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero full-height">
+    <div class="container hero-grid flex">
+        
+        <!-- LEFT: TEXT -->
+        <div class="hero-text reveal delay-1 flex-1">
+            <span class="badge gradient">AI Engineer & Automation Specialist</span>
+
+            <h1>
+                Md. <span class="highlight">Azizur Rahman</span>
+            </h1>
+
+            <p class="subtitle">
+                I design and deploy <strong>production-grade AI systems</strong>,
+                specializing in <strong>LLMs, automation pipelines</strong>, and
+                <strong>local AI infrastructure</strong>.
+            </p>
+
+            <p class="subtitle muted">
+                Bridging <strong>Electrical Engineering</strong> with
+                <strong>modern AI engineering</strong> using
+                <strong>Python, n8n, LangChain</strong>.
+            </p>
+
+            <div class="cta-buttons">
+                <a href="projects.html" class="btn primary glow">View Projects</a>
+                <a href="contact.html" class="btn secondary">Contact</a>
+            </div>
+        </div>
+
+        <!-- RIGHT: IMAGE -->
+        <div class="hero-image reveal flex-1">
+            <img 
+                src="assets/images/profile_photo.png"
+                alt="Md. Azizur Rahman"
+                class="profile-photo"
+            />
+        </div>
+
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator"></div>
+</header>
+
+<!-- ================= ABOUT ================= -->
+<section class="section about-section">
+    <div class="container glass card reveal delay-2">
+        <h2>About Me</h2>
+        <p>
+            I am an AI Engineer with a strong academic foundation in
+            Electrical Engineering from BUET. My work focuses on
+            building scalable AI automation systems, deploying
+            local large language models, and designing intelligent
+            workflows for real-world applications.
+        </p>
+        <p>
+            I also have a research-backed background with a
+            peer-reviewed journal publication in
+            Deep Learning and Battery Health Estimation.
+        </p>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer glass">
+    <div class="container footer-content">
+        <p>© 2026 Md. Azizur Rahman</p>
+
+        <div class="socials">
+            <a href="https://github.com/ar-titumir" target="_blank">GitHub</a>
+            <a href="mailto:azizureee19@gmail.com">Email</a>
+            <a href="https://sites.google.com/view/ar-titumir/" target="_blank">Old Portfolio</a>
+        </div>
+    </div>
+</footer>
+
+<!-- ================= JS ================= -->
+<script src="assets/js/main.js"></script>
+</body>
+</html>

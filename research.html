@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research | Md. Azizur Rahman</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Highlight active link */
+    .nav-links li a[href="research.html"] {
+        color: var(--primary-color);
+        font-weight: 700;
+    }
+
+    .research-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+        margin-top: 2rem;
+    }
+
+    .research-item {
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(12px);
+        padding: 1.8rem 2rem;
+        border-radius: 1rem;
+        border: 1px solid rgba(255,255,255,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .research-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        border-color: var(--primary-color);
+    }
+
+    .research-item h2 {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .research-item h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.7rem;
+        font-weight: 500;
+        color: rgba(37, 9, 9, 0.8);
+    }
+
+    .research-item p {
+        color: rgba(56, 33, 33, 0.7);
+        margin-bottom: 0.6rem;
+    }
+
+    .research-item .btn {
+        margin-top: 1rem;
+        display: inline-block;
+        text-decoration: none;
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container nav-container">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.png" width="28%" alt="Logo"/>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- RESEARCH SECTION -->
+<section class="container section-padding">
+    <h1>Research & Publications</h1>
+    <p class="section-intro">My research work focuses on deep learning, AI-powered digital twins, and real-time systems.</p>
+
+    <div class="research-wrapper">
+
+        <!-- Peer-Reviewed Journal -->
+        <div class="research-item">
+            <h2>Generalized real-time state of health estimation for lithium-ion batteries using simulation-augmented multi-objective dual-stream fusion of multi-Bi-LSTM-attention</h2>
+            <p><strong>Journal:</strong> e-Prime: Advances in Electrical Engineering, Electronics and Energy</p>
+            <p><strong>Status:</strong> Accepted (December 2024)</p>
+            <p>Proposed a simulation-augmented multi-objective dual-stream fusion model using Bi-LSTM and attention mechanisms. This architecture significantly improved SOH prediction accuracy under varying conditions.</p>
+            <a href="https://doi.org/10.1016/j.prime.2024.100870" class="btn secondary" target="_blank">Read DOI</a>
+        </div>
+
+        <!-- Undergraduate Thesis -->
+        <div class="research-item">
+            <h2>Undergraduate Thesis</h2>
+            <h3>Deep Learning-based Digital Twin for Real-time EV Battery Health Estimation</h3>
+            <p><strong>Supervisor:</strong> Dr. Md. Kamrul Hasan, Professor, EEE, BUET</p>
+            <p>Designed a digital twin model for real-time monitoring and prediction of electric vehicle battery health using deep learning techniques.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Md. Azizur Rahman. Built with Python.</p>
+        <div class="socials">
+            <a href="https://github.com/ar-titumir" target="_blank">GitHub</a> |
+            <a href="mailto:azizureee19@gmail.com">Email</a> |
+            <a href="https://sites.google.com/view/ar-titumir/" target="_blank">Old Portfolio</a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+    // Scroll Reveal
+    const reveals = document.querySelectorAll(".reveal");
+    window.addEventListener("scroll", () => {
+        const windowHeight = window.innerHeight;
+        reveals.forEach(el => {
+            const revealTop = el.getBoundingClientRect().top;
+            if(revealTop < windowHeight - 100) {
+                el.classList.add("active");
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills | Md. Azizur Rahman</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Highlight active link */
+    .nav-links li a[href="skills.html"] {
+        color: var(--primary-color);
+        font-weight: 700;
+    }
+
+    .skills-wrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .skill-card {
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(10px);
+        padding: 1.8rem;
+        border-radius: 1rem;
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .skill-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        border-color: var(--primary-color);
+    }
+
+    .skill-card h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .skill-card h2 img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .skill-card ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .skill-card ul li {
+        margin-bottom: 0.7rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: color 0.3s, transform 0.3s;
+    }
+
+    .skill-card ul li:hover {
+        color: var(--primary-color);
+        transform: translateX(5px);
+    }
+
+    .skill-card ul li img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .section-intro {
+        color: rgba(255,255,255,0.7);
+        margin-top: 0.5rem;
+        font-size: 1rem;
+    }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container nav-container">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.png" width="28%" alt="Logo"/>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- SKILLS SECTION -->
+<section class="container section-padding">
+    <h1>Technical Skills</h1>
+    <p class="section-intro">A comprehensive overview of my technical expertise across AI, Automation, Backend, Embedded Systems, and Tools.</p>
+
+    <div class="skills-wrapper">
+
+        <!-- Automation & Orchestration -->
+        <div class="skill-card">
+            <h2>⚡ Automation & Orchestration</h2>
+            <ul>
+                <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/n8n/n8n-original.svg" alt="n8n"/> <strong>n8n:</strong> Workflow Design, Custom Integrations</li>
+                <li><img src="https://upload.wikimedia.org/wikipedia/commons/8/87/LangChain_logo.svg" alt="LangChain"/> <strong>LangChain:</strong> Agents, Prompt Engineering, Memory</li>
+                <li><img src="https://cdn.iconscout.com/icon/free/png-256/vector-database-1493660-1260163.png" alt="RAG"/> <strong>RAG:</strong> Context Engineering, Vector Databases</li>
+            </ul>
+        </div>
+
+        <!-- AI & Machine Learning -->
+        <div class="skill-card">
+            <h2>🧠 AI & Machine Learning</h2>
+            <ul>
+                <li><img src="https://upload.wikimedia.org/wikipedia/commons/0/02/PyTorch_logo_icon.svg" alt="PyTorch"/> <strong>Deep Learning:</strong> PyTorch, TensorFlow, CNNs, LSTMs, Transformers</li>
+                <li><img src="https://upload.wikimedia.org/wikipedia/commons/0/04/BERT_logo.svg" alt="BERT"/> <strong>LLMs:</strong> Fine-tuning (LoRA), Embeddings</li>
+                <li><img src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Scikit_learn_logo.svg" alt="Scikit-learn"/> <strong>Tools:</strong> Scikit-learn, OpenCV, Pandas</li>
+            </ul>
+        </div>
+
+        <!-- Backend & Deployment -->
+        <div class="skill-card">
+            <h2>💻 Backend & Deployment</h2>
+            <ul>
+                <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"/> <strong>Languages:</strong> Python, C/C++, MATLAB</li>
+                <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-original.svg" alt="Django"/> <strong>Web:</strong> Django, Django REST Framework, Selenium</li>
+                <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker"/> <strong>DevOps:</strong> Docker, Git, Linux, Local AI Hosting</li>
+            </ul>
+        </div>
+
+        <!-- Embedded & Robotics -->
+        <div class="skill-card">
+            <h2>🤖 Embedded & Robotics</h2>
+            <ul>
+                <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/raspberrypi/raspberrypi-original.svg" alt="Raspberry Pi"/> Raspberry Pi, Arduino, ESP32, ESP8266</li>
+                <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ros/ros-original.svg" alt="ROS"/> ROS, Embedded AI, IoT Systems</li>
+                <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/robot/robot-original.svg" alt="Robotics"/> Robotics Automation, Self-Balancing Control</li>
+            </ul>
+        </div>
+
+        <!-- Tools & Productivity -->
+        <div class="skill-card">
+            <h2>🛠️ Tools & Productivity</h2>
+            <ul>
+                <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"/> Git, Linux, Version Control</li>
+                <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="SQL"/> SQL, PostgreSQL, pgAdmin</li>
+                <li><img src="https://upload.wikimedia.org/wikipedia/commons/3/31/Power_BI_logo.png" alt="PowerBI"/> Power BI, Excel, Google Sheets</li>
+                <li><img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adobe_Photoshop_CC_icon.svg" alt="Photoshop"/> Photoshop, Premiere Pro, MS Office</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Md. Azizur Rahman. Built with Python.</p>
+        <div class="socials">
+            <a href="https://github.com/ar-titumir" target="_blank">GitHub</a> |
+            <a href="mailto:azizureee19@gmail.com">Email</a> |
+            <a href="https://sites.google.com/view/ar-titumir/" target="_blank">Old Portfolio</a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

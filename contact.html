@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Md. Azizur Rahman</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Highlight active link */
+    .nav-links li a[href="contact.html"] {
+        color: var(--primary-color);
+        font-weight: 700;
+    }
+
+    .contact-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .contact-item {
+        background: linear-gradient(135deg, rgba(0,0,0,0.25) 0%, rgba(255,255,255,0.05) 100%);
+        backdrop-filter: blur(12px);
+        padding: 1.8rem 2rem;
+        border-radius: 1rem;
+        border: 1px solid rgba(255,255,255,0.1);
+        transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        color: rgba(255,255,255,0.95);
+        text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .contact-item h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: rgba(0, 0, 0, 0.98);
+    }
+
+    .contact-item p, .contact-item a {
+        color: rgba(0, 0, 0, 0.9);
+        text-decoration: none;
+    }
+
+    .contact-item a:hover {
+        color: var(--primary-color);
+        text-decoration: underline;
+    }
+
+    .contact-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+        border-color: var(--primary-color);
+    }
+
+    .section-intro {
+        margin-bottom: 1.5rem;
+        color: rgba(255,255,255,0.85);
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="container nav-container">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo.png" width="28%" alt="Logo"/>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- CONTACT SECTION -->
+<section class="container section-padding">
+    <h1>Contact Me</h1>
+    <p class="section-intro">Feel free to reach out for collaborations, projects, or research inquiries.</p>
+
+    <div class="contact-wrapper">
+
+        <!-- Email -->
+        <div class="contact-item reveal">
+            <h3>📧 Email</h3>
+            <p><a href="mailto:azizureee19@gmail.com">azizureee19@gmail.com</a></p>
+        </div>
+
+        <!-- Phone -->
+        <!-- <div class="contact-item reveal">
+            <h3>📱 Phone</h3>
+            <p>+880 1XXXXXXXXX</p>
+        </div> -->
+
+        <!-- GitHub -->
+        <div class="contact-item reveal">
+            <h3>💻 GitHub</h3>
+            <p><a href="https://github.com/ar-titumir" target="_blank">https://github.com/ar-titumir</a></p>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="contact-item reveal">
+            <h3>🔗 LinkedIn</h3>
+            <p><a href="https://www.linkedin.com/in/md-azizur-rahman" target="_blank">https://www.linkedin.com/in/md-azizur-rahman</a></p>
+        </div>
+
+        <!-- Personal Website / Old Portfolio -->
+        <div class="contact-item reveal">
+            <h3>🌐 Website / Portfolio</h3>
+            <p><a href="https://sites.google.com/view/ar-titumir/" target="_blank">https://sites.google.com/view/ar-titumir/</a></p>
+        </div>
+
+        <!-- Location -->
+        <div class="contact-item reveal">
+            <h3>📍 Location</h3>
+            <p>Natore, Bangladesh</p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Md. Azizur Rahman. Built with Python.</p>
+        <div class="socials">
+            <a href="https://github.com/ar-titumir" target="_blank">GitHub</a> |
+            <a href="mailto:azizureee19@gmail.com">Email</a> |
+            <a href="https://sites.google.com/view/ar-titumir/" target="_blank">Old Portfolio</a>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+    // Scroll Reveal
+    const reveals = document.querySelectorAll(".reveal");
+    window.addEventListener("scroll", () => {
+        const windowHeight = window.innerHeight;
+        reveals.forEach(el => {
+            const revealTop = el.getBoundingClientRect().top;
+            if(revealTop < windowHeight - 100) {
+                el.classList.add("active");
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

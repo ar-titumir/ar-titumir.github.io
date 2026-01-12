@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Md. Azizur Rahman</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Highlight active link */
+        .nav-links li a[href="projects.html"] {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo.png" width="28%" alt="Logo"/>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="achievements.html">Achievements</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- PROJECTS SECTION -->
+    <section class="container section-padding">
+        <h1>Selected Projects</h1>
+        <p class="section-intro">A showcase of my work across AI, Automation, Deep Learning, and Embedded Systems. Hover over each project card to see interactive effects.</p>
+
+        <div class="project-grid">
+
+            <!-- AI Telegram Automation -->
+            <div class="card project-card hover-lift reveal animate-scale-in">
+                <h3>🤖 AI-Powered Telegram Order Automation</h3>
+                <span class="tag gradient">n8n</span>
+                <span class="tag gradient">LangChain</span>
+                <span class="tag gradient">LLMs</span>
+                <p>Designed and deployed an end-to-end LLM-driven automation pipeline using n8n. Implemented context-aware AI agents to handle Telegram customer interactions and automate structured data extraction into Google Sheets.</p>
+                <div class="card-links">
+                    <a href="https://github.com/ar-titumir/telegram-ai-order-automation" target="_blank">View on GitHub &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Gemini Local API -->
+            <div class="card project-card hover-lift reveal animate-scale-in delay-100">
+                <h3>🌐 Gemini Local API (Selenium)</h3>
+                <span class="tag gradient">Docker</span>
+                <span class="tag gradient">Django</span>
+                <span class="tag gradient">Selenium</span>
+                <p>Built a local REST-style API to interact programmatically with Google Gemini via browser automation. Fully containerized with Docker for reproducibility.</p>
+                <div class="card-links">
+                    <a href="https://github.com/ar-titumir/gemini-local-api" target="_blank">View on GitHub &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Deep Learning EV Battery Digital Twin -->
+            <div class="card project-card hover-lift reveal animate-scale-in delay-200">
+                <h3>🔋 Deep Learning EV Battery Digital Twin</h3>
+                <span class="tag gradient">PyTorch</span>
+                <span class="tag gradient">LSTM</span>
+                <span class="tag gradient">Attention</span>
+                <p>Designed a digital twin for real-time battery state-of-health estimation using multi-stream Bi-LSTM with attention. Research published in <em>e-Prime</em>.</p>
+                <div class="card-links">
+                    <a href="research.html">Read Publication &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Fake News Detection -->
+            <div class="card project-card hover-lift reveal animate-scale-in delay-300">
+                <h3>📰 Fake News Detection with LoRA</h3>
+                <span class="tag gradient">BERT</span>
+                <span class="tag gradient">NLP</span>
+                <span class="tag gradient">Fine-Tuning</span>
+                <p>Fine-tuned a BERT-based LLM using LoRA (Low-Rank Adaptation) for parameter-efficient training to detect fake news on limited labeled datasets.</p>
+            </div>
+
+            <!-- Real-Time Object Detection -->
+            <div class="card project-card hover-lift reveal animate-scale-in delay-400">
+                <h3>👁️ Real-Time Object Detection (YOLOv3)</h3>
+                <span class="tag gradient">OpenCV</span>
+                <span class="tag gradient">ESP32-CAM</span>
+                <span class="tag gradient">Edge AI</span>
+                <p>Implemented real-time object detection using YOLOv3 for embedded edge systems. Optimized inference for low-resource environments.</p>
+            </div>
+
+            <!-- Speaker Recognition -->
+            <div class="card project-card hover-lift reveal animate-scale-in delay-500">
+                <h3>🎤 Speaker Recognition System</h3>
+                <span class="tag gradient">Scikit-learn</span>
+                <span class="tag gradient">Audio Processing</span>
+                <p>Developed speaker identification system using KNN and SVM classifiers. Extracted audio features for reliable classification.</p>
+            </div>
+
+            <!-- Aquatic Robot -->
+            <div class="card project-card hover-lift reveal animate-scale-in delay-600">
+                <h3>🤖 Autonomous Aquatic Robot</h3>
+                <span class="tag gradient">Embedded</span>
+                <span class="tag gradient">Control</span>
+                <span class="tag gradient">IoT</span>
+                <p>Developed a robot for aquaculture automation: feed distribution, water monitoring, and forecasting.</p>
+            </div>
+
+            <!-- Voice Transmission System -->
+            <div class="card project-card hover-lift reveal animate-scale-in delay-700">
+                <h3>🎧 Voice Transmission & Reception</h3>
+                <span class="tag gradient">PCM</span>
+                <span class="tag gradient">Audio</span>
+                <p>Implemented efficient voice communication system using Pulse Code Modulation (PCM).</p>
+            </div>
+
+            <!-- Autonomous Driving System -->
+            <div class="card project-card hover-lift reveal animate-scale-in delay-800">
+                <h3>🚗 Autonomous Driving System</h3>
+                <span class="tag gradient">Embedded</span>
+                <span class="tag gradient">Control</span>
+                <p>Developed a tram-driving system integrated with airbag safety features.</p>
+            </div>
+
+            <!-- Smart Home Automation -->
+            <div class="card project-card hover-lift reveal animate-scale-in delay-900">
+                <h3>🏠 Smart Home Automation</h3>
+                <span class="tag gradient">IoT</span>
+                <span class="tag gradient">Security</span>
+                <p>Built a secure, multi-functional smart home system for automation and remote control.</p>
+            </div>
+
+            <!-- Self-Balancing Robot -->
+            <div class="card project-card hover-lift reveal animate-scale-in delay-1000">
+                <h3>🤖 PID-Controlled Self-Balancing Robot</h3>
+                <span class="tag gradient">Control</span>
+                <span class="tag gradient">Robotics</span>
+                <p>Self-balancing robot for office monitoring using PID control for stability and mobility.</p>
+            </div>
+
+            <!-- Intelligent Elevator -->
+            <div class="card project-card hover-lift reveal animate-scale-in delay-1100">
+                <h3>🏢 Intelligent Elevator Control</h3>
+                <span class="tag gradient">Embedded</span>
+                <span class="tag gradient">Logic</span>
+                <p>Elevator system designed with intelligent logic for efficient operation in multi-story buildings.</p>
+            </div>
+
+            <!-- DC Motor Control -->
+            <div class="card project-card hover-lift reveal animate-scale-in delay-1200">
+                <h3>⚡ DC Motor Speed Control</h3>
+                <span class="tag gradient">PWM</span>
+                <span class="tag gradient">Electronics</span>
+                <p>Controlled DC motor speed via PWM, monitored with a digital tachometer for precision.</p>
+            </div>
+
+            <!-- Wireless Energy Transmission -->
+            <div class="card project-card hover-lift reveal animate-scale-in delay-1300">
+                <h3>🔌 Wireless Energy Transmission</h3>
+                <span class="tag gradient">Tesla Coil</span>
+                <span class="tag gradient">Power Electronics</span>
+                <p>Implemented wireless power transmission using self-excited Tesla coil circuits.</p>
+            </div>
+
+            <!-- Emergency Alarm System -->
+            <div class="card project-card hover-lift reveal animate-scale-in delay-1400">
+                <h3>🚨 Emergency Alarm System</h3>
+                <span class="tag gradient">CNN</span>
+                <span class="tag gradient">Embedded</span>
+                <p>Real-time emergency alarm that detects “stop” commands using CNN-based model on Arduino Uno.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Md. Azizur Rahman. Built with Python.</p>
+            <div class="socials">
+                <a href="https://github.com/ar-titumir" target="_blank">GitHub</a> |
+                <a href="mailto:azizureee19@gmail.com">Email</a> |
+                <a href="https://sites.google.com/view/ar-titumir/" target="_blank">Old Portfolio</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
