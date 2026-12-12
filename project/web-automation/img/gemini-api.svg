@@ -1,0 +1,20 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' width='800' height='500'>
+<defs>
+<linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#7e22ce'/><stop offset='1' stop-color='#c026d3'/></linearGradient>
+<pattern id='dots' width='22' height='22' patternUnits='userSpaceOnUse'><circle cx='2' cy='2' r='1.4' fill='#fff' opacity='.18'/></pattern>
+<filter id='sh' x='-20%' y='-20%' width='140%' height='150%'><feDropShadow dx='0' dy='14' stdDeviation='16' flood-color='#020617' flood-opacity='.35'/></filter>
+</defs>
+<rect width='800' height='500' fill='url(#bg)'/>
+<rect width='800' height='500' fill='url(#dots)'/>
+<circle cx='700' cy='60' r='170' fill='#fff' opacity='.08'/>
+<circle cx='60' cy='470' r='140' fill='#fff' opacity='.07'/>
+<g transform='translate(90 70)' filter='url(#sh)'>
+<rect width='620' height='360' rx='16' fill='#fff'/>
+<path d='M0 16a16 16 0 0 1 16-16h588a16 16 0 0 1 16 16v26H0z' fill='#f1f5f9'/>
+<circle cx='22' cy='21' r='5.5' fill='#f87171'/><circle cx='40' cy='21' r='5.5' fill='#fbbf24'/><circle cx='58' cy='21' r='5.5' fill='#34d399'/>
+<rect x='84' y='11' width='452' height='20' rx='10' fill='#fff' stroke='#e2e8f0'/>
+<text x='98' y='25' text-anchor='start' font-family='Inter,Segoe UI,Arial,sans-serif' font-size='11' font-weight='500' fill='#64748b'>127.0.0.1:8000/api/local</text>
+<g transform='translate(24 60)'><rect width='270' height='280' rx='12' fill='#0f172a'/><text x='18' y='32' text-anchor='start' font-family='Inter,Segoe UI,Arial,sans-serif' font-size='12' font-weight='600' fill='#a5f3fc'>$ curl localhost:8000/api/local</text><text x='18' y='52' text-anchor='start' font-family='Inter,Segoe UI,Arial,sans-serif' font-size='12' font-weight='600' fill='#a5f3fc'>      ?prompt=next friday?</text><text x='18' y='88' text-anchor='start' font-family='Inter,Segoe UI,Arial,sans-serif' font-size='13' font-weight='600' fill='#e2e8f0'>{</text><text x='34' y='110' text-anchor='start' font-family='Inter,Segoe UI,Arial,sans-serif' font-size='12' font-weight='600' fill='#86efac'>"status": "ok",</text><text x='34' y='132' text-anchor='start' font-family='Inter,Segoe UI,Arial,sans-serif' font-size='12' font-weight='600' fill='#f0abfc'>"answer": "Dec 18",</text><text x='34' y='154' text-anchor='start' font-family='Inter,Segoe UI,Arial,sans-serif' font-size='12' font-weight='600' fill='#fde68a'>"ms": 2140</text><text x='18' y='176' text-anchor='start' font-family='Inter,Segoe UI,Arial,sans-serif' font-size='13' font-weight='600' fill='#e2e8f0'>}</text><rect x='18' y='196' width='9' height='16' fill='#a5f3fc'/></g><g transform='translate(330 60)'><rect width='266' height='280' rx='12' fill='#faf5ff' stroke='#e9d5ff' stroke-width='2'/><rect x='16' y='20' width='160' height='30' rx='15.0' fill='#e9d5ff'/><text x='96.0' y='38.78' text-anchor='middle' font-family='Inter,Segoe UI,Arial,sans-serif' font-size='10.5' font-weight='600' fill='#6b21a8'>What date is next Friday?</text><rect x='80' y='64' width='170' height='30' rx='15.0' fill='#a855f7'/><text x='165.0' y='82.96' text-anchor='middle' font-family='Inter,Segoe UI,Arial,sans-serif' font-size='11' font-weight='600' fill='#fff'>It's Friday, Dec 18.</text><rect x='16' y='120' width='230' height='8' rx='5' fill='#e9d5ff'/><rect x='16' y='136' width='200' height='8' rx='5' fill='#e9d5ff'/><g transform='translate(100 170)'><rect width='66' height='56' rx='14' fill='#7c3aed'/><circle cx='22' cy='26' r='7' fill='#fff'/><circle cx='44' cy='26' r='7' fill='#fff'/><rect x='29' y='-14' width='8' height='14' fill='#7c3aed'/><circle cx='33' cy='-16' r='6' fill='#f0abfc'/></g><text x='133' y='256' text-anchor='middle' font-family='Inter,Segoe UI,Arial,sans-serif' font-size='11' font-weight='700' fill='#7c3aed'>Selenium-driven browser</text></g><path d='M298 200h28' stroke='#c026d3' stroke-width='4' stroke-dasharray='4 6' stroke-linecap='round'/>
+</g>
+
+</svg>
