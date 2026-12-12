@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Automation &amp; Monitoring | Md. Azizur Rahman</title>
+  <meta name="description" content="Browser automation, web monitoring and alerting projects by Md. Azizur Rahman: Python, Selenium, Playwright, desktop GUIs, Telegram/email notifications.">
+  <meta property="og:title" content="Web Automation &amp; Monitoring Portfolio | Md. Azizur Rahman">
+  <meta property="og:description" content="Browser bots that watch pages, detect changes and send alerts, packaged as simple desktop apps.">
+  <meta property="og:image" content="https://ar-titumir.github.io/project/web-automation/img/live-watcher.svg">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .nav-links li a[href="../../projects.html"] { color: var(--primary-color); font-weight: 700; }
+
+    /* ---------- hero ---------- */
+    .wa-hero {
+      background: radial-gradient(1200px 400px at 80% -10%, rgba(34,211,238,.18), transparent 60%),
+                  radial-gradient(900px 400px at 0% 110%, rgba(37,99,235,.16), transparent 60%), #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 70px 0 56px;
+    }
+    .crumbs { font-size: .85rem; color: var(--muted); margin-bottom: 18px; }
+    .crumbs a { color: var(--primary-color); font-weight: 600; }
+    .wa-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.12; letter-spacing: -.02em; margin-bottom: 16px; }
+    .wa-hero p.lead { font-size: 1.12rem; color: var(--muted); max-width: 640px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .stat { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px; min-width: 130px; }
+    .stat b { display: block; font-size: 1.4rem; color: var(--heading-color); }
+    .stat span { font-size: .8rem; color: var(--muted); font-weight: 500; }
+
+    /* ---------- capability strip ---------- */
+    .caps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 8px; }
+    .cap { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+    .cap .ic { font-size: 1.5rem; }
+    .cap b { display: block; color: var(--heading-color); font-size: .92rem; margin-top: 6px; }
+    .cap span { font-size: .78rem; color: var(--muted); }
+
+    /* ---------- filters ---------- */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 6px; }
+    .filters button {
+      font: 600 .85rem Inter, sans-serif; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--border); background: #fff; color: var(--text-color); transition: all .2s;
+    }
+    .filters button:hover { border-color: var(--primary-color); color: var(--primary-color); }
+    .filters button[aria-pressed="true"] { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+
+    /* ---------- project cards ---------- */
+    .wa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; margin-top: 18px; }
+    .pcard {
+      all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column;
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s;
+    }
+    .pcard:hover, .pcard:focus-visible { transform: translateY(-6px); box-shadow: 0 22px 50px rgba(15,23,42,.16); border-color: var(--primary-color); }
+    .pcard:focus-visible { outline: 3px solid rgba(37,99,235,.45); outline-offset: 2px; }
+    .pcard .cover { position: relative; aspect-ratio: 8 / 5; overflow: hidden; background: #e2e8f0; }
+    .pcard .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+    .pcard:hover .cover img { transform: scale(1.05); }
+    .pcard .badge-top { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; }
+    .chip { font-size: .7rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.92); color: #0f172a; }
+    .chip.private { background: rgba(15,23,42,.85); color: #e2e8f0; }
+    .chip.star { background: #fde047; color: #713f12; }
+    .pcard .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .pcard h3 { font-size: 1.12rem; color: var(--heading-color); line-height: 1.3; }
+    .pcard p { font-size: .9rem; color: var(--muted); }
+    .pcard .tags { margin-top: auto; padding-top: 6px; }
+    .pcard .more { font-size: .85rem; font-weight: 700; color: var(--primary-color); }
+
+    /* ---------- requirement matrix ---------- */
+    .matrix { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; font-size: .9rem; }
+    .matrix th, .matrix td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .matrix tr:last-child td { border-bottom: 0; }
+    .matrix th { background: #f1f5f9; color: var(--heading-color); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+    .matrix td:first-child { font-weight: 600; color: var(--heading-color); width: 38%; }
+    .matrix a { color: var(--primary-color); font-weight: 600; cursor: pointer; }
+    .table-wrap { overflow-x: auto; }
+
+    /* ---------- detail dialog ---------- */
+    dialog.detail {
+      border: 0; padding: 0; border-radius: 18px; width: min(860px, calc(100vw - 24px)); max-height: calc(100vh - 32px);
+      background: var(--card-bg); color: var(--text-color); box-shadow: 0 40px 100px rgba(2,6,23,.45);
+    }
+    dialog.detail::backdrop { background: rgba(2,6,23,.6); backdrop-filter: blur(4px); }
+    dialog.detail[open] { animation: pop .28s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+    .detail .hero-img { width: 100%; aspect-ratio: 8 / 5; display: block; object-fit: cover; }
+    .detail .close {
+      position: sticky; top: 12px; float: right; margin: 12px 12px -52px 0; z-index: 2; width: 40px; height: 40px;
+      border-radius: 50%; border: 0; background: rgba(15,23,42,.8); color: #fff; font-size: 1.3rem; cursor: pointer;
+    }
+    .detail .close:hover { background: #0f172a; }
+    .detail .content { padding: 26px 30px 30px; }
+    .detail h2 { font-size: 1.6rem; margin-bottom: 6px; line-height: 1.2; }
+    .detail .sub { color: var(--muted); margin-bottom: 16px; }
+    .detail h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; }
+    .detail ul.feat { display: grid; gap: 8px; }
+    .detail ul.feat li { padding-left: 26px; position: relative; }
+    .detail ul.feat li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #10b981; font-weight: 800; }
+    .detail .fit { background: linear-gradient(135deg, #eff6ff, #ecfeff); border: 1px solid #bfdbfe; border-radius: 12px; padding: 14px 16px; margin-top: 22px; }
+    .detail .fit b { color: var(--primary-dark); }
+    .detail .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; align-items: center; }
+    .detail .note { font-size: .85rem; color: var(--muted); }
+    .detail .nav-arrows { display: flex; justify-content: space-between; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .detail .nav-arrows button { all: unset; cursor: pointer; font-weight: 600; font-size: .9rem; color: var(--primary-color); }
+    .detail .nav-arrows button:hover { text-decoration: underline; }
+
+    /* ---------- CTA ---------- */
+    .cta { background: linear-gradient(135deg, #1d4ed8, #0891b2); color: #fff; border-radius: 18px; padding: 36px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+    .cta h2 { color: #fff; margin: 0 0 6px; }
+    .cta p { opacity: .9; max-width: 560px; }
+    .cta .btn { background: #fff; color: #1d4ed8; }
+
+    section h2.sec { font-size: 1.5rem; margin-bottom: 6px; }
+    section p.sec-sub { color: var(--muted); margin-bottom: 18px; }
+    .pad { padding: 56px 20px 0; }
+    body.lock { overflow: hidden; }
+    @media (max-width: 600px) { .detail .content { padding: 20px; } .cta { padding: 26px; } }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="../../index.html" class="logo"><img src="../../assets/images/logo.png" width="28%" alt="Logo"></a>
+      <ul class="nav-links">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../projects.html">Projects</a></li>
+        <li><a href="../../skills.html">Skills</a></li>
+        <li><a href="../../research.html">Research</a></li>
+        <li><a href="../../education.html">Education</a></li>
+        <li><a href="../../achievements.html">Achievements</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="wa-hero">
+    <div class="container">
+      <div class="crumbs"><a href="../../projects.html">Projects</a> / Web Automation</div>
+      <span class="badge">Python · Selenium · Playwright · Desktop apps</span>
+      <h1>Bots that <span class="gradient-text">watch the web</span> for you, and tell you the moment something changes.</h1>
+      <p class="lead">I build browser automation that refreshes pages, keeps logged-in sessions alive, detects the exact change you care about, and sends an alert. Each one ships as a simple app you can start, stop and configure.</p>
+      <div class="stats">
+        <div class="stat"><b>9</b><span>automation projects</span></div>
+        <div class="stat"><b>5</b><span>open-source tools</span></div>
+        <div class="stat"><b>24/7</b><span>monitoring setups</span></div>
+        <div class="stat"><b>GUI</b><span>Tkinter desktop apps</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="container pad">
+      <h2 class="sec">What I bring to a monitoring bot</h2>
+      <p class="sec-sub">Each capability below is already working in at least one project on this page.</p>
+      <div class="caps">
+        <div class="cap"><div class="ic">🔄</div><b>Auto-refresh</b><span>configurable intervals</span></div>
+        <div class="cap"><div class="ic">🎯</div><b>Change detection</b><span>DOM rules &amp; criteria</span></div>
+        <div class="cap"><div class="ic">🔔</div><b>Instant alerts</b><span>email · SMS · Telegram</span></div>
+        <div class="cap"><div class="ic">🔐</div><b>Persistent sessions</b><span>cookies &amp; profiles</span></div>
+        <div class="cap"><div class="ic">🖥️</div><b>Desktop GUI</b><span>start · stop · configure</span></div>
+        <div class="cap"><div class="ic">🛡️</div><b>Runs for days</b><span>retries, logs, recovery</span></div>
+      </div>
+    </section>
+
+    <section class="container pad" id="projects">
+      <h2 class="sec">Projects</h2>
+      <p class="sec-sub">Click a project to see what it does, how it's built, and which part of a monitoring bot it covers.</p>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="monitor" aria-pressed="false">Monitoring &amp; alerts</button>
+        <button type="button" data-filter="browser" aria-pressed="false">Browser automation</button>
+        <button type="button" data-filter="desktop" aria-pressed="false">Desktop apps</button>
+        <button type="button" data-filter="notify" aria-pressed="false">Notifications &amp; bots</button>
+      </div>
+      <div class="wa-grid" id="grid"></div>
+    </section>
+
+    <section class="container pad">
+      <h2 class="sec">From your requirements to proven work</h2>
+      <p class="sec-sub">How a typical "watch a page and alert me" brief maps onto things I have already built.</p>
+      <div class="table-wrap">
+        <table class="matrix">
+          <thead><tr><th>Requirement</th><th>Already done in</th></tr></thead>
+          <tbody id="matrix"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="container pad" style="padding-bottom:70px">
+      <div class="cta">
+        <div>
+          <h2>Need a page watched around the clock?</h2>
+          <p>Send me the page and what counts as a match. I'll reply with a plan, a time estimate and a quote, and I can show a live demo of any private project above.</p>
+        </div>
+        <a class="btn" href="mailto:azizureee19@gmail.com?subject=Web%20automation%20project">✉️ Get in touch</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="detail" id="detail" aria-labelledby="d-title">
+    <button class="close" type="button" aria-label="Close" data-close>&times;</button>
+    <img class="hero-img" id="d-img" alt="">
+    <div class="content">
+      <h2 id="d-title"></h2>
+      <p class="sub" id="d-sub"></p>
+      <div id="d-tags"></div>
+      <h4>The problem</h4>
+      <p id="d-problem"></p>
+      <h4>What it does</h4>
+      <ul class="feat" id="d-feat"></ul>
+      <h4>How it's built</h4>
+      <p id="d-how"></p>
+      <div class="fit"><b>Why it matters for a monitoring bot:</b> <span id="d-fit"></span></div>
+      <div class="actions" id="d-actions"></div>
+      <div class="nav-arrows">
+        <button type="button" id="d-prev">&larr; Previous</button>
+        <button type="button" id="d-next">Next &rarr;</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Md. Azizur Rahman. Built with Python.</p>
+      <div class="socials">
+        <a href="https://github.com/ar-titumir" target="_blank" rel="noopener">GitHub</a> |
+        <a href="mailto:azizureee19@gmail.com">Email</a> |
+        <a href="../../projects.html">All projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  const GH = "https://github.com/ar-titumir/";
+  const PROJECTS = [
+    {
+      id: "live-watcher", star: true, cats: ["monitor", "browser"],
+      title: "Live Seat-Availability Watcher",
+      tagline: "Watches a booking site and flags the moment a sold-out train has seats.",
+      tags: ["Python", "Selenium", "Change detection"],
+      problem: "Train tickets in Bangladesh sell out in minutes, and cancelled seats reappear at random times. Refreshing the search page by hand all day isn't realistic.",
+      features: [
+        "Opens the Bangladesh Railway e-ticket search for a chosen route, date and class",
+        "Reloads the results on a schedule and reads each train's seat status from the DOM",
+        "Saves page snapshots so the matching rules can be tuned against real HTML",
+        "Can run headless in the background or with a visible window for debugging"
+      ],
+      how: "Python with Selenium WebDriver and webdriver-manager. Parsing is based on page structure (not screenshots), so a match is exact and quick to check.",
+      fit: "This is the core of a monitoring job: refresh, read, compare against criteria, act. Plugging in an email or SMS sender on a match takes a few lines.",
+      repo: null
+    },
+    {
+      id: "whatsapp-automation", star: true, cats: ["desktop", "browser"],
+      title: "WhatsApp Automation Pro",
+      tagline: "A desktop app with Start/Stop controls that automates WhatsApp Web and exports data to Excel.",
+      tags: ["Python", "Tkinter", "Selenium", "Plugins"],
+      problem: "Collecting member and chat data from dozens of WhatsApp groups by hand is slow and full of mistakes.",
+      features: [
+        "Simple Tkinter GUI: start, stop and watch progress without touching code",
+        "Keeps the WhatsApp Web login alive through a dedicated session manager",
+        "Version-specific selector plugins (v1, v2) so a WhatsApp UI change is a quick fix, not a rewrite",
+        "Exports groups, chats and members to Excel, with a local database and rotating logs"
+      ],
+      how: "A layered design: core (driver, session, wait utilities), plugins (DOM selectors per UI version), services (controller, export), storage (database, Excel writer) and config. The bot runs in a background thread so the GUI stays responsive.",
+      fit: "It already has the shape the client brief asks for: a long-running browser session, a start/stop/configure GUI, and a structure that survives website changes.",
+      repo: null
+    },
+    {
+      id: "drive-pdf", cats: ["browser", "desktop"],
+      title: "Google Drive PDF Downloader",
+      tagline: "Rebuilds a full, high-quality PDF from a Drive preview where download and print are disabled.",
+      tags: ["Python", "Selenium", "Tkinter", "Batch mode"],
+      problem: "Course notes and documents are often shared as view-only Drive previews, which can't be read offline or printed.",
+      features: [
+        "Desktop GUI plus a command-line mode, and a one-click .bat launcher for Windows",
+        "Scrolls the preview, waits for every page to load, then captures the pages in order",
+        "Rebuilds the pages into one PDF, with a batch mode for many links",
+        "Modular code with structured logging"
+      ],
+      how: "Selenium drives Chrome. A scraper module handles lazy-loaded content, and the PDF is assembled locally. The GUI, CLI and core logic are separate modules.",
+      fit: "Shows reliable handling of dynamic, lazy-loading pages, which is the same skill needed to know a page has actually finished updating before checking it.",
+      repo: GH + "download-pdf-from-drive"
+    },
+    {
+      id: "fb-post-pdf", cats: ["browser", "desktop"],
+      title: "Facebook Post to PDF",
+      tagline: "Turns all the images in a Facebook post into one clean PDF, with AI-generated file names.",
+      tags: ["Python", "Selenium", "Cookies login", "Gemini"],
+      problem: "Study material is often posted on Facebook as dozens of photos. Saving them one by one and keeping them in order wastes hours.",
+      features: [
+        "GUI for a single post link, or bulk mode from a .txt list",
+        "Logs in with saved cookies, so no password entry and the session persists",
+        "Downloads every image in the post and combines them into one PDF",
+        "Names each PDF with AI (through my Gemini Local API) and skips links already done"
+      ],
+      how: "Python with Selenium and a cookie-based session, plus an image-to-PDF pipeline. A download log makes re-runs safe.",
+      fit: "Cookie-based login and progress tracking are exactly how a monitor stays logged in for days and avoids sending duplicate alerts.",
+      repo: GH + "facebook-post-to-pdf"
+    },
+    {
+      id: "gemini-api", cats: ["browser"],
+      title: "Gemini Local API",
+      tagline: "A local REST endpoint that drives the Gemini web app with a real browser.",
+      tags: ["Django REST", "Selenium", "Docker"],
+      problem: "Using a web-only AI chat from scripts and other programs normally means paying for API access.",
+      features: [
+        "HTTP endpoint: send a prompt, get the answer back as JSON",
+        "A browser window stays open behind the scenes and is reused for every request",
+        "Built-in chat GUI for manual use",
+        "Containerised with Docker for a one-command setup"
+      ],
+      how: "Django REST Framework in front of a long-lived Selenium session. Each request types the prompt, waits for the reply to finish streaming, and extracts the text.",
+      fit: "The same pattern can expose a monitor's state (\"what changed and when\") to other tools, and it shows a browser session kept alive for long periods.",
+      repo: GH + "gemini-local-api"
+    },
+    {
+      id: "telegram-orders", cats: ["notify"],
+      title: "AI Telegram Order Automation",
+      tagline: "An AI agent that answers customers on Telegram and logs finished orders to Google Sheets.",
+      tags: ["n8n", "LangChain", "LLMs", "Google Sheets"],
+      problem: "Small shops lose orders when nobody is around to answer chats, and typing orders into a sheet by hand causes mistakes.",
+      features: [
+        "Replies instantly on Telegram, using the shop's own product and policy data",
+        "Collects order details through the conversation",
+        "Writes each confirmed order as a structured row in Google Sheets",
+        "Visual n8n workflow that is easy to hand over and change"
+      ],
+      how: "An n8n workflow with LangChain LLM nodes, a Telegram trigger and a Google Sheets integration.",
+      fit: "Shows working notification channels. A Telegram alert is free and instant, and it is a good addition to email or SMS for urgent matches.",
+      repo: GH + "telegram-ai-order-automation"
+    },
+    {
+      id: "vps-monitor", cats: ["monitor"],
+      title: "Live Server Ops Console",
+      tagline: "A 24/7 monitoring console that updates every second, built in Rust.",
+      tags: ["Rust", "systemd", "Live dashboard"],
+      problem: "A production server runs many services, tunnels and containers. Problems need to be spotted quickly, without exposing a dashboard to the internet.",
+      features: [
+        "Live CPU, RAM, disk and network figures, updated every second",
+        "Service, Docker container, port and tunnel health on one page",
+        "Logs, security view and a live network map",
+        "Reachable only over a private network, never exposed to the internet"
+      ],
+      how: "One static Rust binary (collector and web modes) and a vanilla-JS page, running as two systemd services. The collector uses about 3% of one CPU core.",
+      fit: "Shows how I build things meant to run without stopping: low resource use, automatic restarts, clear status, and nothing to babysit.",
+      repo: null
+    },
+    {
+      id: "comment-bot", cats: ["browser"],
+      title: "Social Post Interaction Bot",
+      tagline: "Opens posts, fills in and submits forms, and remembers what it has already done.",
+      tags: ["Python", "Selenium", "Jupyter"],
+      problem: "Repetitive form-filling across many posts and pages takes hours of clicking.",
+      features: [
+        "Navigates to each target post and finds the input field",
+        "Types and submits the configured text with human-like pacing",
+        "Keeps a JSON log of completed posts so it never repeats itself",
+        "Works on Facebook and other sites with similar forms"
+      ],
+      how: "Selenium automation built step by step in a notebook, with a persistent JSON state file.",
+      fit: "The \"remember what was already seen\" state is what stops a monitor from alerting twice about the same change.",
+      repo: null
+    },
+    {
+      id: "full-page-capture", cats: ["browser"],
+      title: "Full Page Capture (Chrome extension)",
+      tagline: "Captures an entire long webpage as one image, with highlight, draw and crop tools.",
+      tags: ["JavaScript", "Chrome Extension", "MV3"],
+      problem: "Built-in screenshots only capture what's on screen, so long pages need many screenshots stitched together by hand.",
+      features: [
+        "Automatic scrolling capture of the full page, or manual area selection",
+        "Highlight, draw, crop and resize, then export as PNG or copy",
+        "Packaged as a release ZIP with a step-by-step install guide",
+        "MIT licensed and open source"
+      ],
+      how: "A Manifest V3 Chrome extension that scrolls the page, captures each viewport and stitches the images on a canvas, with an editor UI.",
+      fit: "Useful for proof: a monitor can attach a full-page screenshot of the change to each alert, so you see exactly what appeared.",
+      repo: GH + "full-page-capture"
+    }
+  ];
+
+  const MATRIX = [
+    ["Refresh a specific page at configurable intervals", ["live-watcher", "gemini-api"]],
+    ["Monitor the page and detect a change based on set criteria", ["live-watcher", "comment-bot"]],
+    ["Send an email / SMS / Telegram notification on a match", ["telegram-orders", "live-watcher"]],
+    ["Keep a browser session active, logged in, running in the background", ["whatsapp-automation", "fb-post-pdf", "gemini-api"]],
+    ["Simple interface to start, stop and configure", ["whatsapp-automation", "drive-pdf", "fb-post-pdf"]],
+    ["Run continuously on a Windows PC without babysitting", ["vps-monitor", "whatsapp-automation"]],
+    ["Handle dynamic, JavaScript-heavy pages reliably", ["drive-pdf", "whatsapp-automation"]]
+  ];
+
+  const $ = s => document.querySelector(s);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
+  const img = id => `img/${id}.svg`;
+
+  // ---- cards
+  $("#grid").innerHTML = PROJECTS.map(p => `
+    <button class="pcard" type="button" data-id="${p.id}" data-cats="${p.cats.join(" ")}" aria-label="Open details: ${esc(p.title)}">
+      <div class="cover">
+        <img src="${img(p.id)}" alt="" loading="lazy" width="800" height="500">
+        <div class="badge-top">
+          ${p.star ? '<span class="chip star">★ Most relevant</span>' : ""}
+          ${p.repo ? '<span class="chip">Open source</span>' : '<span class="chip private">Private · demo on request</span>'}
+        </div>
+      </div>
+      <div class="body">
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.tagline)}</p>
+        <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <span class="more">View details &rarr;</span>
+      </div>
+    </button>`).join("");
+
+  // ---- matrix
+  $("#matrix").innerHTML = MATRIX.map(([req, ids]) =>
+    `<tr><td>${esc(req)}</td><td>${ids.map(id => `<a data-open="${id}">${esc(byId[id].title)}</a>`).join(" · ")}</td></tr>`).join("");
+
+  // ---- filters
+  document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const f = b.dataset.filter;
+    document.querySelectorAll(".pcard").forEach(c => c.hidden = f !== "all" && !c.dataset.cats.split(" ").includes(f));
+  }));
+
+  // ---- detail dialog
+  const dlg = $("#detail");
+  let current = 0;
+  function fill(i) {
+    current = (i + PROJECTS.length) % PROJECTS.length;
+    const p = PROJECTS[current];
+    $("#d-img").src = img(p.id);
+    $("#d-img").alt = p.title + " illustration";
+    $("#d-title").textContent = p.title;
+    $("#d-sub").textContent = p.tagline;
+    $("#d-tags").innerHTML = p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("");
+    $("#d-problem").textContent = p.problem;
+    $("#d-feat").innerHTML = p.features.map(f => `<li>${esc(f)}</li>`).join("");
+    $("#d-how").textContent = p.how;
+    $("#d-fit").textContent = p.fit;
+    $("#d-actions").innerHTML = p.repo
+      ? `<a class="btn primary" href="${p.repo}" target="_blank" rel="noopener">View code on GitHub &rarr;</a>`
+      : `<a class="btn primary" href="mailto:azizureee19@gmail.com?subject=${encodeURIComponent("Demo request: " + p.title)}">Request a live demo</a>
+         <span class="note">🔒 Private repository: code and a screen-share demo available on request.</span>`;
+    dlg.scrollTop = 0;
+    history.replaceState(null, "", "#" + p.id);
+  }
+  function open(id) {
+    const i = PROJECTS.findIndex(p => p.id === id);
+    if (i < 0) return;
+    fill(i);
+    if (!dlg.open) { dlg.showModal(); document.body.classList.add("lock"); }
+  }
+  function close() { dlg.close(); }
+  dlg.addEventListener("close", () => {
+    document.body.classList.remove("lock");
+    history.replaceState(null, "", location.pathname + location.search);
+  });
+  dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) close(); });
+  $("#d-prev").addEventListener("click", () => fill(current - 1));
+  $("#d-next").addEventListener("click", () => fill(current + 1));
+  dlg.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") fill(current + 1);
+    if (e.key === "ArrowLeft") fill(current - 1);
+  });
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-id],[data-open]");
+    if (t) open(t.dataset.id || t.dataset.open);
+  });
+  if (location.hash) open(location.hash.slice(1));
+  </script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>
